@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="790" viewBox="0 0 1240 790" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="135%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/>
+      <stop offset="1" stop-color="#eef2f7"/>
+    </linearGradient>
+    <style>
+      .title    { font-size: 24px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-size: 13px; fill: #64748b; }
+      .hdr      { font-size: 15px; font-weight: 700; fill: #ffffff; letter-spacing: .3px; }
+      .col      { font-size: 13px; fill: #1e293b; }
+      .type     { font-size: 12px; fill: #64748b; }
+      .pk       { font-size: 11px; font-weight: 700; fill: #b45309; }
+      .fk       { font-size: 11px; font-weight: 700; fill: #1d4ed8; }
+      .uq       { font-size: 11px; font-weight: 700; fill: #047857; }
+      .rel      { stroke: #475569; stroke-width: 2; fill: none; }
+      .card     { font-size: 12px; font-weight: 700; fill: #334155; }
+      .box      { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; }
+      .rowline  { stroke: #e2e8f0; stroke-width: 1; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1240" height="790" fill="url(#bg)"/>
+
+  <!-- Baslik -->
+  <text class="title" x="40" y="36">RestoranDB — ER Diyagramı (3N Normalizasyon)</text>
+  <text class="subtitle" x="40" y="56">6 tablo • Tüm tablolar PK/FK ilişkileriyle bağlı • Bağlantılar 1 — N (bir-çok) ilişkisidir</text>
+
+  <!-- ================= ILISKILER (arkada) ================= -->
+  <!-- 1) Kategoriler (1) -> Urunler (N) -->
+  <path class="rel" d="M 190,194 L 190,255 L 340,255 L 340,320"/>
+  <path class="rel" d="M 340,306 L 331,320 M 340,306 L 340,320 M 340,306 L 349,320"/>
+  <text class="card" x="200" y="216">1</text>
+  <text class="card" x="356" y="312">N</text>
+
+  <!-- 2) Tedarikciler (1) -> Urunler (N) -->
+  <path class="rel" d="M 600,260 L 600,290 L 520,290 L 520,320"/>
+  <path class="rel" d="M 520,306 L 511,320 M 520,306 L 520,320 M 520,306 L 529,320"/>
+  <text class="card" x="610" y="280">1</text>
+  <text class="card" x="536" y="312">N</text>
+
+  <!-- 3) Urunler (1) -> Satislar (N) -->
+  <path class="rel" d="M 450,522 L 450,550 L 660,550 L 660,590"/>
+  <path class="rel" d="M 660,576 L 651,590 M 660,576 L 660,590 M 660,576 L 669,590"/>
+  <text class="card" x="460" y="540">1</text>
+  <text class="card" x="676" y="584">N</text>
+
+  <!-- 4) Siparisler (1) -> Satislar (N) -->
+  <path class="rel" d="M 1040,520 L 1040,665 L 900,665"/>
+  <path class="rel" d="M 914,665 L 900,655 M 914,665 L 900,665 M 914,665 L 900,675"/>
+  <text class="card" x="1050" y="546">1</text>
+  <text class="card" x="896" y="651" text-anchor="end">N</text>
+
+  <!-- 5) Musteriler (1) -> Siparisler (N) -->
+  <path class="rel" d="M 1055,260 L 1055,340"/>
+  <path class="rel" d="M 1055,326 L 1045,340 M 1055,326 L 1055,340 M 1055,326 L 1065,340"/>
+  <text class="card" x="1065" y="284">1</text>
+  <text class="card" x="1072" y="334">N</text>
+
+  <!-- ================= KATEGORILER ================= -->
+  <g filter="url(#shadow)">
+    <rect class="box" x="40" y="80" width="300" height="114" rx="10"/>
+    <path d="M 40,90 Q 40,80 50,80 H 330 Q 340,80 340,90 V 114 H 40 Z" fill="#0f766e"/>
+    <text class="hdr" x="56" y="103">Kategoriler</text>
+    <text class="col" x="56" y="134">KategoriID</text><text class="type" x="190" y="134">INT</text><text class="pk" x="326" y="134" text-anchor="end">PK</text>
+    <text class="col" x="56" y="156">KategoriAdi</text><text class="type" x="190" y="156">NVARCHAR(50)</text><text class="uq" x="326" y="156" text-anchor="end">UQ</text>
+    <text class="col" x="56" y="178">Aciklama</text><text class="type" x="190" y="178">NVARCHAR(200)</text>
+  </g>
+
+  <!-- ================= TEDARIKCILER ================= -->
+  <g filter="url(#shadow)">
+    <rect class="box" x="480" y="80" width="310" height="180" rx="10"/>
+    <path d="M 480,90 Q 480,80 490,80 H 780 Q 790,80 790,90 V 114 H 480 Z" fill="#6d28d9"/>
+    <text class="hdr" x="496" y="103">Tedarikciler</text>
+    <text class="col" x="496" y="134">TedarikciID</text><text class="type" x="630" y="134">INT</text><text class="pk" x="776" y="134" text-anchor="end">PK</text>
+    <text class="col" x="496" y="156">FirmaAdi</text><text class="type" x="630" y="156">NVARCHAR(100)</text><text class="uq" x="776" y="156" text-anchor="end">UQ</text>
+    <text class="col" x="496" y="178">YetkiliKisi</text><text class="type" x="630" y="178">NVARCHAR(80)</text>
+    <text class="col" x="496" y="200">Telefon</text><text class="type" x="630" y="200">NVARCHAR(15)</text>
+    <text class="col" x="496" y="222">Eposta</text><text class="type" x="630" y="222">NVARCHAR(100)</text>
+    <text class="col" x="496" y="244">Sehir</text><text class="type" x="630" y="244">NVARCHAR(40)</text>
+  </g>
+
+  <!-- ================= MUSTERILER ================= -->
+  <g filter="url(#shadow)">
+    <rect class="box" x="900" y="80" width="310" height="180" rx="10"/>
+    <path d="M 900,90 Q 900,80 910,80 H 1200 Q 1210,80 1210,90 V 114 H 900 Z" fill="#be123c"/>
+    <text class="hdr" x="916" y="103">Musteriler</text>
+    <text class="col" x="916" y="134">MusteriID</text><text class="type" x="1050" y="134">INT</text><text class="pk" x="1196" y="134" text-anchor="end">PK</text>
+    <text class="col" x="916" y="156">Ad</text><text class="type" x="1050" y="156">NVARCHAR(50)</text>
+    <text class="col" x="916" y="178">Soyad</text><text class="type" x="1050" y="178">NVARCHAR(50)</text>
+    <text class="col" x="916" y="200">Telefon</text><text class="type" x="1050" y="200">NVARCHAR(15)</text>
+    <text class="col" x="916" y="222">Eposta</text><text class="type" x="1050" y="222">NVARCHAR(100)</text>
+    <text class="col" x="916" y="244">KayitTarihi</text><text class="type" x="1050" y="244">DATETIME2</text>
+  </g>
+
+  <!-- ================= URUNLER ================= -->
+  <g filter="url(#shadow)">
+    <rect class="box" x="290" y="320" width="320" height="202" rx="10"/>
+    <path d="M 290,330 Q 290,320 300,320 H 600 Q 610,320 610,330 V 354 H 290 Z" fill="#b45309"/>
+    <text class="hdr" x="306" y="343">Urunler</text>
+    <text class="col" x="306" y="374">UrunID</text><text class="type" x="450" y="374">INT</text><text class="pk" x="596" y="374" text-anchor="end">PK</text>
+    <text class="col" x="306" y="396">UrunAdi</text><text class="type" x="450" y="396">NVARCHAR(100)</text>
+    <text class="col" x="306" y="418">KategoriID</text><text class="type" x="450" y="418">INT</text><text class="fk" x="596" y="418" text-anchor="end">FK</text>
+    <text class="col" x="306" y="440">TedarikciID</text><text class="type" x="450" y="440">INT</text><text class="fk" x="596" y="440" text-anchor="end">FK</text>
+    <text class="col" x="306" y="462">Fiyat</text><text class="type" x="450" y="462">DECIMAL(10,2)</text>
+    <text class="col" x="306" y="484">Stok</text><text class="type" x="450" y="484">INT</text>
+    <text class="col" x="306" y="506">Aktif</text><text class="type" x="450" y="506">BIT</text>
+  </g>
+
+  <!-- ================= SIPARISLER ================= -->
+  <g filter="url(#shadow)">
+    <rect class="box" x="880" y="340" width="320" height="180" rx="10"/>
+    <path d="M 880,350 Q 880,340 890,340 H 1190 Q 1200,340 1200,350 V 374 H 880 Z" fill="#1d4ed8"/>
+    <text class="hdr" x="896" y="363">Siparisler</text>
+    <text class="col" x="896" y="394">SiparisID</text><text class="type" x="1030" y="394">INT</text><text class="pk" x="1186" y="394" text-anchor="end">PK</text>
+    <text class="col" x="896" y="416">MusteriID</text><text class="type" x="1030" y="416">INT</text><text class="fk" x="1186" y="416" text-anchor="end">FK</text>
+    <text class="col" x="896" y="438">MasaNo</text><text class="type" x="1030" y="438">INT</text>
+    <text class="col" x="896" y="460">SiparisTarihi</text><text class="type" x="1030" y="460">DATETIME2</text>
+    <text class="col" x="896" y="482">Durum</text><text class="type" x="1030" y="482">NVARCHAR(20)</text>
+    <text class="col" x="896" y="504">ToplamTutar</text><text class="type" x="1030" y="504">DECIMAL(12,2)</text>
+  </g>
+
+  <!-- ================= SATISLAR ================= -->
+  <g filter="url(#shadow)">
+    <rect class="box" x="580" y="590" width="320" height="158" rx="10"/>
+    <path d="M 580,600 Q 580,590 590,590 H 890 Q 900,590 900,600 V 624 H 580 Z" fill="#047857"/>
+    <text class="hdr" x="596" y="613">Satislar</text>
+    <text class="col" x="596" y="644">SatisID</text><text class="type" x="730" y="644">INT</text><text class="pk" x="886" y="644" text-anchor="end">PK</text>
+    <text class="col" x="596" y="666">SiparisID</text><text class="type" x="730" y="666">INT</text><text class="fk" x="886" y="666" text-anchor="end">FK</text>
+    <text class="col" x="596" y="688">UrunID</text><text class="type" x="730" y="688">INT</text><text class="fk" x="886" y="688" text-anchor="end">FK</text>
+    <text class="col" x="596" y="710">Adet</text><text class="type" x="730" y="710">INT</text>
+    <text class="col" x="596" y="732">BirimFiyat</text><text class="type" x="730" y="732">DECIMAL(10,2)</text>
+  </g>
+
+  <!-- ================= GOSTERIM (LEGEND) ================= -->
+  <g filter="url(#shadow)">
+    <rect class="box" x="40" y="560" width="330" height="188" rx="10"/>
+    <text x="58" y="588" font-size="14" font-weight="700" fill="#0f172a">Gösterim</text>
+    <text class="pk" x="58" y="612">PK</text><text class="col" x="92" y="612">Birincil Anahtar (Primary Key)</text>
+    <text class="fk" x="58" y="636">FK</text><text class="col" x="92" y="636">Yabancı Anahtar (Foreign Key)</text>
+    <text class="uq" x="58" y="660">UQ</text><text class="col" x="92" y="660">Tekil Kısıt (Unique)</text>
+
+    <path class="rel" d="M 60,696 L 150,696"/>
+    <path class="rel" d="M 150,684 L 140,696 M 150,684 L 150,696 M 150,684 L 160,696"/>
+    <text class="card" x="60" y="684">1</text>
+    <text class="card" x="163" y="686">N</text>
+    <text class="col" x="186" y="696">Bir — Çok ilişkisi</text>
+    <text class="subtitle" x="58" y="730" font-size="12">6 tablo • 5 ilişki • Tüm tablolar birbirine bağlı</text>
+  </g>
+</svg>

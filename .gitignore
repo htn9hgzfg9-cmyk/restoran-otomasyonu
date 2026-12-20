@@ -1,0 +1,22 @@
+# .NET derleme çıktıları
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userprefs
+
+# Yerel araç / geçici dosyalar
+*.tmp
+GUNLUK_GIT.md
+GUNLUK_GIT.ps1
+
+# Veritabanı yedek / günlük dosyaları
+*.mdf
+*.ldf
+*.bak
+*.trc
+
+# İşletim sistemi
+Thumbs.db
+.DS_Store
