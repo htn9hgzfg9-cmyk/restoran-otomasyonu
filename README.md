@@ -20,11 +20,11 @@ Tüm veritabanı işlemleri **stored procedure** üzerinden yapılır; uygulama 
 - [x] **9. Trigger'lar yazıldı:** `Satislar` AFTER INSERT/UPDATE/DELETE (stok + toplam tutar) ve `Urunler` INSTEAD OF DELETE (satışı olan ürünü silmek yerine pasife alma)
 - [x] **10. Örnek veriler (seed) yüklendi**
 - [x] **11. Tüm script'ler MSSQL'de çalıştırıldı ve doğrulandı**
-- [ ] **12. C# WinForms otomasyon arayüzü geliştirildi** (tüm çağrılar `CommandType.StoredProcedure`, sorgu metni yok)
-- [ ] **13. Uygulama çalıştırıldı, test edildi ve ekran görüntüleri alındı**
-- [ ] **14. README diyagram ve görsellerle güncellendi**
-- [ ] **15. Git deposu başlatıldı — 1. commit (bugün)**
-- [ ] **16. 2. commit (yarın)**
+- [x] **12. C# WinForms otomasyon arayüzü geliştirildi** (tüm çağrılar `CommandType.StoredProcedure`, sorgu metni yok)
+- [x] **13. Uygulama çalıştırıldı, test edildi ve ekran görüntüleri alındı**
+- [x] **14. README diyagram ve görsellerle güncellendi**
+- [x] **15. Git deposu başlatıldı — 1. commit (bugün)**
+- [x] **16. 2. commit (yarın)**
 - [ ] **17. 3. commit (Salı) ve GitHub'a yüklendi**
 
 ---
@@ -167,12 +167,83 @@ sqlcmd -S localhost -E -C -f 65001 -i Setup.sql
 > `Setup.sql`, `RestoranDB`'yi **silip yeniden oluşturur** (temiz kurulum). Mevcut verileri siler.
 
 ### 2) Uygulama
-*(Adım 12 tamamlandığında eklenecek)*
+
+**Gereksinimler:** Windows, .NET 10 SDK ve çalışan SQL Server (`localhost`, Windows kimlik doğrulaması).
+
+```powershell
+# Proje kök klasöründe:
+dotnet run --project RestoranApp
+```
+
+veya derlenmiş exe doğrudan çalıştırılır:
+
+```powershell
+.\RestoranApp\bin\Debug\net10.0-windows\RestoranApp.exe
+```
+
+- Bağlantı dizesi `RestoranApp/Data/DbHelper.cs` içindedir: `Server=localhost;Database=RestoranDB;Integrated Security=True;TrustServerCertificate=True;Connect Timeout=10;`
+- Uygulamadaki **tüm** veri işlemleri (listeleme, ekleme, güncelleme, silme, raporlar, dashboard) yalnızca **stored procedure** çağrılarıyla (`CommandType.StoredProcedure`) yapılır; kod içinde gömülü SQL cümlesi yoktur.
+- Sol menüden ekranlar: **Dashboard**, **Siparişler** (sipariş + satış kalemleri), **Ürünler**, **Kategoriler**, **Müşteriler**, **Tedarikçiler**, **Raporlar** (10 özel rapor + `@Adet` parametresi).
 
 ---
 
 ## 📸 Ekran Görüntüleri
-*(Adım 13 ve 14 tamamlandığında eklenecek)*
+
+> Tüm ekran görüntüleri `Setup.sql` ile temiz kurulum yapıldıktan sonra uygulamadan alınmıştır.
+
+### Dashboard
+Özet kartlar (`sp_DashboardOzet`), en çok satan ürünler, aylık ciro ve son siparişler.
+
+![Dashboard](Docs/screenshots/01_dashboard.png)
+
+### Siparişler ve Satış Kalemleri
+Sipariş CRUD işlemleri + seçili siparişin satış kalemleri (ekle / adet güncelle / sil). Stok ve toplam tutar trigger'larla otomatik güncellenir.
+
+![Siparişler](Docs/screenshots/02_siparisler.png)
+
+### Ürünler
+Ürün listeleme (arama), ekleme, güncelleme ve silme. Satışı olan ürün silinmek istendiğinde `INSTEAD OF DELETE` trigger'ı pasife alır.
+
+![Ürünler](Docs/screenshots/03_urunler.png)
+
+### Kategoriler
+Kategori listeleme, ekleme, güncelleme ve silme.
+
+![Kategoriler](Docs/screenshots/04_kategoriler.png)
+
+### Müşteriler
+Müşteri listeleme (ad, soyad, telefon araması), ekleme, güncelleme ve silme.
+
+![Müşteriler](Docs/screenshots/05_musteriler.png)
+
+### Tedarikçiler
+Tedarikçi listeleme, ekleme, güncelleme ve silme.
+
+![Tedarikçiler](Docs/screenshots/06_tedarikciler.png)
+
+### Raporlar
+Özel sorgu stored procedure'leri (en pahalı ürünler, en çok harcayan müşteriler, aylık ciro, sipariş vermeyen müşteriler...). `@Adet` parametresi ile kayıt sayısı değiştirilebilir.
+
+![Raporlar](Docs/screenshots/07_raporlar.png)
+
+### INSTEAD OF DELETE Trigger — Ürün Silme
+Ayran'ın satış kaydı bulunduğu için silinmez, `Aktif = 0` yapılarak pasif duruma alınır:
+
+![INSTEAD OF DELETE](Docs/screenshots/08_instead_of_delete.png)
+
+---
+
+## ✅ Test Edilen Senaryolar
+
+| Modül | Doğrulanan senaryo | Sonuç |
+|---|---|---|
+| Kategoriler | Ekle → Güncelle → Temizle → Sil (onaylı) | ✅ Kayıt sayısı 5 → 6 → 5 |
+| Ürünler | Arama (`UrunAdi` index), ekle/güncelle, **satışı olmayan** ürünü silme | ✅ Fiziksel silme (`Su`) |
+| Ürünler | **Satışı olan** ürünü silme (`Ayran`) | ✅ `INSTEAD OF DELETE` → pasif (`Durum = Pasif`) |
+| Siparişler | Yeni sipariş ekleme, masa/durum güncelleme, silme | ✅ Sipariş #19 oluşturuldu, güncellendi, silindi |
+| Satış Kalemleri | Kalem ekleme (`Kola × 2`), adet güncelleme (`× 3`), kalem silme | ✅ Toplam 520 → 640 → 700 → 520 ₺; stok geri yüklendi |
+| Stok kontrolü | Yetersiz stokla satış ekleme denemesi (`Kola × 9999`) | ✅ `THROW` mesajı: "Yetersiz stok! ..." |
+| Raporlar | En Pahalı Ürünler, Aylık Ciro, Sipariş Vermeyen Müşteriler, En Çok Satan Ürünler | ✅ 5 / 3 / 2 satır; `@Adet = 3` → 3 satır |
 
 ---
 
@@ -193,8 +264,17 @@ sqlcmd -S localhost -E -C -f 65001 -i Setup.sql
 │   ├── 09_OrnekSorgular.sql
 │   └── Setup.sql
 ├── Diagrams/                  # ER diyagramı (SVG + PNG)
-├── RestoranApp/               # C# WinForms otomasyonu
-└── Docs/                      # Ekran görüntüleri
+├── Docs/
+│   └── screenshots/           # 8 ekran görüntüsü (README'de kullanılır)
+└── RestoranApp/               # C# WinForms otomasyonu
+    ├── Program.cs             # tr-TR kültür ayarı + MainForm başlangıcı
+    ├── MainForm.cs            # koyu sidebar, üst başlık, ekran yönlendirme
+    ├── Data/
+    │   └── DbHelper.cs        # yalnızca CommandType.StoredProcedure çağrıları
+    ├── UI/
+    │   └── Ui.cs              # renk paleti, font/buton/grid/mesaj yardımcıları
+    └── Views/                 # Dashboard, Siparişler, Ürünler, Kategoriler,
+                               # Müşteriler, Tedarikçiler, Raporlar + CrudViewBase
 ```
 
 ---
