@@ -25,7 +25,7 @@ Tüm veritabanı işlemleri **stored procedure** üzerinden yapılır; uygulama 
 - [x] **14. README diyagram ve görsellerle güncellendi**
 - [x] **15. Git deposu başlatıldı — 1. commit (bugün)**
 - [x] **16. 2. commit (yarın)**
-- [ ] **17. 3. commit (Salı) ve GitHub'a yüklendi**
+- [x] **17. 3. commit (Salı) ve GitHub'a yüklendi**
 
 ---
 
